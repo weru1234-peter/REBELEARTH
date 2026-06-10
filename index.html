@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Signal Pro — XAUUSD Trading Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥇</text></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-box">
+            <div class="lock-icon">🔒</div>
+            <h2>Gold Signal Pro</h2>
+            <p>Enter password to access the dashboard</p>
+            <input type="password" id="lockPassword" placeholder="Password" autocomplete="off">
+            <button id="lockSubmit">Unlock</button>
+            <div class="lock-error" id="lockError"></div>
+        </div>
+    </div>
+    <header>
+        <div class="header-left">
+            <h1>Gold Signal Pro</h1>
+            <span class="subtitle">XAUUSD Analysis Dashboard</span>
+        </div>
+        <div class="header-right">
+            <div class="live-price" id="livePrice">
+                <span class="price-label">XAU/USD</span>
+                <span class="price-value" id="priceValue">Loading...</span>
+                <span class="price-change" id="priceChange"></span>
+            </div>
+            <div class="last-updated" id="lastUpdated"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Signal Banner -->
+        <section class="signal-banner" id="signalBanner">
+            <div class="signal-loading">Analyzing market data...</div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <div class="chart-controls">
+                <div class="timeframe-buttons" id="timeframeButtons">
+                    <button data-range="1d" data-interval="5m">1D</button>
+                    <button data-range="5d" data-interval="15m">5D</button>
+                    <button data-range="1mo" data-interval="1h" class="active">1M</button>
+                    <button data-range="3mo" data-interval="1d">3M</button>
+                    <button data-range="6mo" data-interval="1d">6M</button>
+                    <button data-range="1y" data-interval="1wk">1Y</button>
+                </div>
+                <div class="indicator-toggles">
+                    <label><input type="checkbox" id="toggleSMA" checked> SMA (20/50)</label>
+                    <label><input type="checkbox" id="toggleBB" checked> Bollinger Bands</label>
+                    <label><input type="checkbox" id="toggleVolume" checked> Volume</label>
+                </div>
+            </div>
+            <div id="priceChart" class="chart-container"></div>
+            <div class="sub-charts">
+                <div class="sub-chart-wrapper">
+                    <h3>RSI (14)</h3>
+                    <div id="rsiChart" class="sub-chart"></div>
+                </div>
+                <div class="sub-chart-wrapper">
+                    <h3>MACD (12,26,9)</h3>
+                    <div id="macdChart" class="sub-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Panels -->
+        <section class="analysis-grid">
+            <!-- Technical Indicators -->
+            <div class="panel indicators-panel">
+                <h2>Technical Indicators</h2>
+                <div id="indicatorsList" class="indicators-list">
+                    <div class="loading-placeholder">Calculating...</div>
+                </div>
+            </div>
+
+            <!-- Pattern Detection -->
+            <div class="panel patterns-panel">
+                <h2>Chart Patterns</h2>
+                <div id="patternsList" class="patterns-list">
+                    <div class="loading-placeholder">Scanning...</div>
+                </div>
+            </div>
+
+            <!-- Support & Resistance -->
+            <div class="panel sr-panel">
+                <h2>Support & Resistance</h2>
+                <div id="srLevels" class="sr-levels">
+                    <div class="loading-placeholder">Calculating...</div>
+                </div>
+            </div>
+
+            <!-- Market News -->
+            <div class="panel news-panel">
+                <h2>Market News</h2>
+                <div id="newsList" class="news-list">
+                    <div class="loading-placeholder">Fetching news...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Signal Analysis -->
+        <section class="panel signal-detail-panel">
+            <h2>Signal Analysis Breakdown</h2>
+            <div id="signalBreakdown" class="signal-breakdown">
+                <div class="loading-placeholder">Generating analysis...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Disclaimer:</strong> This tool provides technical analysis for educational purposes only. It does not constitute financial advice. Trading gold and forex carries significant risk of loss. Always do your own research and consider consulting a licensed financial advisor before making any trading decisions.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
